@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Variáveis globais de cores e fontes (paleta 'coffee') */
+    --cor-primaria:#F3E7D7;
+    --cor-secundaria:#9D815C;
+    --cor-terciaria:#735630;
+    --cor-hover:#3b2407;
+    --cor-header:#2f1f15;
+    --cor-header-text:#F7EFE6;
+    --accent:#c99b6b;
+
+    --fonte-primaria:"Krona One", sans-serif;
+    --fonte-secundaria:"Montserrat", sans-serif;
+}
+
+body {
+    box-sizing: border-box;
+    background-color: var(--cor-primaria);
+    color:var(--cor-secundaria);
+}
+
+
+.destaqueParagrafo {
+    color:var(--cor-terciaria);
+
+}
+
+
+.destaqueH1 {
+    color:var(--cor-terciaria) ;
+    font-size: 3.5rem;
+    font-family: var(--fonte-primaria);
+    margin: 0 0 20px 0;
+    
+}
+
+
+.destaqueH2 {
+    text-align: center;
+    color: var(--cor-terciaria);
+    font-size: 1.5rem;
+    font-family: var(--fonte-primaria);
+    font-weight: 400;
+    
+}
+
+.cabecalho__menu {
+    display: flex;
+    gap: 80px;
+}
+
+/* Header (nav): fundo escuro, links principais, sticky no topo */
+
+.cabecalho {
+    padding: 18px 6%;
+    background: linear-gradient(90deg, var(--cor-header) 0%, #3a281e 100%);
+    color: var(--cor-header-text);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.cabecalho__menu__link{
+    font-family: var(--fonte-secundaria);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cor-header-text);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+.cabecalho__menu__link:hover{
+    background-color: rgba(255,255,255,0.04);
+}
+
+.apresentacao {
+    padding: 3% 2% 6% 2%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap:40px;
+}
+
+/* Área principal: divisão entre conteúdo (apresentação) e painel de conhecimentos */
+
+/* area lateral com stacks */
+.stacks{
+    width: 34%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.03));
+    padding: 22px;
+    border-radius: 10px;
+    font-family: var(--fonte-secundaria);
+    color: var(--cor-terciaria);
+}
+.stacks__title{
+    font-family: var(--fonte-primaria);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: var(--cor-terciaria);
+}
+.skill{
+    display: block;
+    margin: 14px 0;
+}
+.skill__name{ display: block; font-weight:700; margin-bottom:6px; }
+.skill__value{ float: right; font-weight:700; color:var(--cor-terciaria); }
+.skill__bar{ clear: both; height:10px; background: rgba(0,0,0,0.06); border-radius: 8px; overflow:hidden; }
+.skill__fill{ height:100%; background: linear-gradient(90deg,var(--accent), var(--cor-terciaria)); border-radius:8px; }
+
+/* espaçamento entre texto principal e redes e centralização das redes */
+.apresentacao__texto{ margin-bottom: 18px; }
+.apresentacao__links{ margin-top: 12px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.apresentacao__links__navegacao{ width: 220px; justify-content: center; }
+
+/* seção redes mais abaixo, centralizada */
+.redes{ margin-top: 64px; padding: 36px 12px; display:flex; flex-direction:column; align-items:center; }
+.redes__links{ display:flex; gap:18px; flex-direction:row; justify-content:center; margin-top:18px; }
+.redes__links .apresentacao__links__navegacao{ width: auto; }
+
+
+.apresentacao__conteudo {
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap:28px;
+  
+    
+}
+
+.apresentacao__conteudo__paragrafo {
+    font-size: 1.5rem;
+    font-family:var(--fonte-secundaria);
+    margin: 0;
+}
+
+.apresentacao__links {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    gap: 14px;
+}
+
+
+.apresentacao__links__navegacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid var(--accent);
+    text-align: center;
+    border-radius: 9px;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 8px 14px;
+    color: var(--cor-terciaria);
+    font-family:var(--fonte-secundaria);
+    background: rgba(255,255,255,0.02);
+}
+
+.apresentacao__links__navegacao:hover {
+    background-color: var(--cor-hover);
+}
+
+/* foto redonda e minimalista no canto (agora posicionada abaixo do header) */
+.profile-photo{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+    border: 5px solid rgba(255,255,255,0.06);
+    position: absolute;
+    left: 24px; 
+    top: 76px;
+}
+
+/* container que posiciona a foto e o main lado a lado */
+.page-body{ position: relative; padding-top: 36px; }
+
+/* gap mediano entre bem vindo e a foto */
+.apresentacao__conteudo{ padding-left: 140px; }
+
+/* dividir a tela entre conhecimentos e texto */
+.apresentacao__conteudo { width: 60%; }
+.stacks { width: 34%; }
+
+
+.rodape {
+    background-color:var(--cor-terciaria);
+    color: var(--cor-primaria);
+    padding: 18px 12px;
+    margin: 8% 0% 0% 0%;
+    font-family: Arial, Helvetica, sans-serif; 
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+.rodape__name{ font-weight:600; }
+.rodape__mark{ margin-left:6px; }
+
+
+@media (max-width: 1200px) {
+    .cabecalho {
+        padding: 10%;
+    }
+    
+    .cabecalho__menu {
+        justify-content: center ;
+    }
+
+    .apresentacao {
+        flex-direction: column-reverse;
+        padding: 5%;
+    }
+
+    .apresentacao__conteudo {
+        width: auto;
+        align-items: center;
+    }
+}
+
+@media (max-width: 800px) {
+    .cabecalho__menu { gap: 18px; }
+    .apresentacao { padding: 5%; }
+    .profile-photo { width: 140px; height: 140px; align-self: center; }
+    .apresentacao__conteudo { width: 100%; align-items: center; text-align: center; }
+    .apresentacao__links__navegacao { width: 100%; justify-content: center; }
+}
